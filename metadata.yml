@@ -47,8 +47,8 @@ Docker Architecture:
   - AMD64
   - ARM64
 Apptainer: https://models-sif.s3.eu-north-1.amazonaws.com/eos531m_v1.sif
-Model Size: 34.0
-Environment Size: 1506.0
+Model Size: 47.0
+Environment Size: 1459.0
 Image Size: 1605.16
 Computational Performance 1: 33.04
 Computational Performance 2: 18.84
