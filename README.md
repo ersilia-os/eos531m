@@ -44,8 +44,8 @@ Below are the **Output Columns** of the model:
 - **Apptainer**: [https://models-sif.s3.eu-north-1.amazonaws.com/eos531m_v1.sif](https://models-sif.s3.eu-north-1.amazonaws.com/eos531m_v1.sif)
 
 ### Resource Consumption
-- **Model Size (Mb):** `34`
-- **Environment Size (Mb):** `1506`
+- **Model Size (Mb):** `47`
+- **Environment Size (Mb):** `1459`
 - **Image Size (Mb):** `1605.16`
 
 **Computational Performance (seconds):**
