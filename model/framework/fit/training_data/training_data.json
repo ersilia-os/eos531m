@@ -1,0 +1,107 @@
+{
+  "eos_id": "eos531m",
+  "slug": "hlm-half-life",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "regression",
+  "status": "extracted",
+  "caveat": "Training split only: 10,611 of 11,790 compounds. The authors replaced their repository on 23 December 2026 with a revised version, whose training file has 16,211 rows. This record describes the earlier version, which this model uses.",
+  "licence_note": "Compiled by the authors from in-house Korea Chemical Bank (KCB) assays, ChEMBL 36 and PubChem AIDs 1555, 624452, 624142 and 1963597, and released only in their MIT-licensed repository; the origin of each row is not given. ChEMBL is CC-BY-SA-3.0; PubChem depositor terms were not checked per assay.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "train_split",
+  "n_trained": 10611,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "pred_log10_half_life",
+      "status": "extracted",
+      "file": "data/pred_log10_half_life.csv",
+      "n_rows": 10611,
+      "label_type": "continuous",
+      "label_rule": "half-life in human liver microsomes, log10(min)",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/eos531m/blob/b865d2f11be5005fee294cbe3a65dd639aca1eda/model/checkpoints/training_reference.csv",
+      "dataset_url": "https://doi.org/10.64898/2026.07.02.736062",
+      "source_key": "columns smiles and value",
+      "data_license": "MIT AND CC-BY-SA-3.0",
+      "data_license_source": "https://github.com/joshua-416/PredHLM/blob/bbd8e92c27291831a44c4245e31ee5db3b426728/LICENSE",
+      "data_license_basis": "repo-license",
+      "evidence": "Stored file byte-identical to model/checkpoints/training_reference.csv in ersilia-os/eos531m (sha256 b1e52071...). predhlm_predict.py loads 5 fold models (RDKit2D + XGBoost) from model/checkpoints/fold_0..4. The authors' first repository is gone; this copy has the same content as their file had.",
+      "confidence": "high",
+      "note": "Test set: 1,179 compounds, no overlap, not stored. The authors merged duplicates and removed IQR outliers (k = 1.5) before splitting. Values mix measured half-lives with half-lives derived from percent remaining at 30 min (KCB)."
+    },
+    {
+      "name": "pred_std",
+      "status": "auxiliary",
+      "reason_code": "uncertainty",
+      "file": "data/pred_log10_half_life.csv",
+      "data_license": "MIT AND CC-BY-SA-3.0",
+      "data_license_source": "https://github.com/joshua-416/PredHLM/blob/bbd8e92c27291831a44c4245e31ee5db3b426728/LICENSE",
+      "data_license_basis": "repo-license",
+      "reason": "standard deviation of the 5 fold models fitted on the same file"
+    },
+    {
+      "name": "pred_half_life_min",
+      "status": "derived",
+      "reason_code": "formula",
+      "file": "data/pred_log10_half_life.csv",
+      "data_license": "MIT AND CC-BY-SA-3.0",
+      "data_license_source": "https://github.com/joshua-416/PredHLM/blob/bbd8e92c27291831a44c4245e31ee5db3b426728/LICENSE",
+      "data_license_basis": "repo-license",
+      "reason": "10 to the power of pred_log10_half_life, computed at run time"
+    },
+    {
+      "name": "sdc",
+      "status": "auxiliary",
+      "reason_code": "domain",
+      "file": "data/pred_log10_half_life.csv",
+      "data_license": "MIT AND CC-BY-SA-3.0",
+      "data_license_source": "https://github.com/joshua-416/PredHLM/blob/bbd8e92c27291831a44c4245e31ee5db3b426728/LICENSE",
+      "data_license_basis": "repo-license",
+      "reason": "applicability-domain score (sum of distance-weighted contributions from ECFP4-similar training compounds) against model/checkpoints/training_reference.csv, the same rows as the stored file"
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "train only, test as pointer",
+      "by": "GemmaTuron",
+      "date": "2026-12-01",
+      "note": "10,611 training rows; test.csv linked in caveat"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-01"
+    },
+    {
+      "gate": "licence",
+      "decision": "confirm",
+      "by": "GemmaTuron",
+      "date": "2026-12-01",
+      "note": "MIT AND CC-BY-SA-3.0, eos3xhm ruling"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-02",
+      "note": "kept duplicated in model/checkpoints/training_reference.csv, needed for sdc at inference"
+    },
+    {
+      "gate": "upload",
+      "decision": "upload and push",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 record (training_data.json with manifest and coverage tables)",
+    "collected": "December 2026",
+    "converted": "2026-12-22"
+  }
+}
